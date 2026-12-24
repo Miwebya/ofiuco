@@ -1,0 +1,126 @@
+/* Colores de las tarjetas impresas de Ofiuco. Las fotos cuelgan de una tarjeta perforada. */
+@font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url("assets/fuentes/barlow-400-latin.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 600; font-display: swap; src: url("assets/fuentes/barlow-600-latin.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 700; font-display: swap; src: url("assets/fuentes/barlow-700-latin.woff2") format("woff2"); }
+
+:root {
+  --fucsia: #b3136b;
+  --bordo: #5a1230;
+  --agua: #cdeae4;
+  --selva: #0f5f58;
+  --rosa: #f7d9e5;
+  --pared: #eff0f2;
+  --tinta: #221a20;
+}
+
+body {
+  background: #fff;
+  color: var(--tinta);
+  font: 400 1.125rem/1.5 "Barlow", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.mw-seccion { overflow-x: clip; }
+
+h1, h2, h3 { font-weight: 700; }
+h1 { font-size: clamp(2.75rem, 6.2vw, 5.25rem); line-height: .98; letter-spacing: -.025em; }
+h2 { font-size: clamp(2.25rem, 4.6vw, 3.75rem); line-height: 1.02; letter-spacing: -.02em; }
+h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.25; }
+.mw-pila > p, .mw-encabezado > p { font-size: clamp(1.125rem, 1.5vw, 1.3rem); }
+
+.mw-cabecera { background: #fff; }
+.mw-nombre { font-size: 1.75rem; font-weight: 700; line-height: 1.1; color: var(--tinta); }
+
+.boton {
+  display: inline-block;
+  padding: var(--mw-espacio-2) var(--mw-espacio-4);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--bordo);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+}
+.boton:hover { background: var(--bordo); color: #fff; }
+.boton:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+/* Portada */
+.mw-portada { background: var(--fucsia); color: #fff; }
+.mw-portada .mw-foto { position: relative; }
+.mw-portada .mw-foto img {
+  box-sizing: border-box;
+  padding: 40px 14px 14px;
+  border-radius: 6px;
+  background: #fff;
+  aspect-ratio: .775;
+}
+.mw-portada .mw-foto::after {
+  content: "";
+  position: absolute;
+  top: 11px;
+  left: calc(50% - 9px);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--fucsia);
+}
+
+/* Fotos en grilla */
+.mw-grilla img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 54%; }
+.mw-grilla > li { gap: var(--mw-espacio-2); }
+.mw-grilla img.alta { object-position: 50% 8%; }
+.mw-grilla img.media { object-position: 50% 35%; }
+.mw-grilla img.baja { object-position: 50% 72%; }
+
+.tarjetas > li { padding: 11px 14px var(--mw-espacio-3); border-radius: 6px; background: #fff; }
+.tarjetas > li::before {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-bottom: -5px;
+  border-radius: 50%;
+  background: var(--hueco);
+}
+.tarjetas:not(.cuadradas) img { aspect-ratio: 3 / 4; }
+
+.cinturones { --hueco: var(--pared); background: var(--pared); }
+.pulseras { background: var(--agua); }
+.collares { background: #fff; }
+.gorras { background: var(--selva); color: #fff; }
+.gorras .mw-foto { max-width: 560px; }
+.gorras .mw-foto img { aspect-ratio: 3 / 4; }
+.body { --hueco: var(--rosa); background: var(--rosa); }
+.cierre { background: var(--fucsia); color: #fff; }
+
+/* Datos */
+.datos { gap: 0; border-radius: 6px; background: #fff; color: var(--tinta); }
+.datos::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  margin: 14px auto 6px;
+  border-radius: 50%;
+  background: var(--fucsia);
+}
+.datos > div { padding: var(--mw-espacio-2) var(--mw-espacio-3); }
+.datos > div + div { border-top: 1px solid var(--rosa); }
+.datos dt { font-weight: 700; color: var(--fucsia); }
+.datos dd { margin: 0; }
+@media (min-width: 768px) {
+  .datos > div { display: grid; grid-template-columns: 8rem 1fr; padding-inline: var(--mw-espacio-4); }
+}
+
+/* La tarjeta se balancea desde su agujero y queda quieta. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-mw-aparecer].mw-aparecio { transform-origin: 50% 20px; animation: colgar 1.1s ease-out both; }
+  .tarjetas > li:nth-child(2) { animation-delay: .09s; }
+  .tarjetas > li:nth-child(3) { animation-delay: .18s; }
+  .boton { transition: background-color .15s, color .15s; }
+}
+@keyframes colgar {
+  0% { transform: rotate(-2.4deg); }
+  35% { transform: rotate(1.5deg); }
+  65% { transform: rotate(-.7deg); }
+  100% { transform: none; }
+}
